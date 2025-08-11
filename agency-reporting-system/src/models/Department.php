@@ -27,7 +27,7 @@ class Department {
                   LEFT JOIN users u ON d.director_id = u.id 
                   WHERE d.id = :id";
         $stmt = $this->db->prepare($query);
-        $stmt->bindParam(':id', $id);
+        $stmt->bindValue(':id', $id);
         $stmt->execute();
         return $stmt->fetch(\PDO::FETCH_ASSOC);
     }
@@ -39,7 +39,7 @@ class Department {
                   WHERE d.ministry_id = :ministry_id 
                   ORDER BY d.name";
         $stmt = $this->db->prepare($query);
-        $stmt->bindParam(':ministry_id', $ministryId);
+        $stmt->bindValue(':ministry_id', $ministryId);
         $stmt->execute();
         return $stmt->fetchAll(\PDO::FETCH_ASSOC);
     }
@@ -51,8 +51,8 @@ class Department {
                   LEFT JOIN users u ON d.director_id = u.id 
                   WHERE d.code = :code AND d.ministry_id = :ministry_id";
         $stmt = $this->db->prepare($query);
-        $stmt->bindParam(':code', $code);
-        $stmt->bindParam(':ministry_id', $ministryId);
+        $stmt->bindValue(':code', $code);
+        $stmt->bindValue(':ministry_id', $ministryId);
         $stmt->execute();
         return $stmt->fetch(\PDO::FETCH_ASSOC);
     }
@@ -61,10 +61,10 @@ class Department {
         $query = "INSERT INTO departments (ministry_id, name, code, description) 
                   VALUES (:ministry_id, :name, :code, :description)";
         $stmt = $this->db->prepare($query);
-        $stmt->bindParam(':ministry_id', $data['ministry_id']);
-        $stmt->bindParam(':name', $data['name']);
-        $stmt->bindParam(':code', $data['code']);
-        $stmt->bindParam(':description', $data['description'] ?? '');
+        $stmt->bindValue(':ministry_id', $data['ministry_id']);
+        $stmt->bindValue(':name', $data['name']);
+        $stmt->bindValue(':code', $data['code']);
+        $stmt->bindValue(':description', $data['description'] ?? '');
         return $stmt->execute();
     }
 
@@ -95,7 +95,7 @@ class Department {
     public function delete($id) {
         $query = "DELETE FROM departments WHERE id = :id";
         $stmt = $this->db->prepare($query);
-        $stmt->bindParam(':id', $id);
+        $stmt->bindValue(':id', $id);
         return $stmt->execute();
     }
 
@@ -106,7 +106,7 @@ class Department {
                   WHERE u.department_id = :department_id 
                   ORDER BY r.id, u.name";
         $stmt = $this->db->prepare($query);
-        $stmt->bindParam(':department_id', $departmentId);
+        $stmt->bindValue(':department_id', $departmentId);
         $stmt->execute();
         return $stmt->fetchAll(\PDO::FETCH_ASSOC);
     }
@@ -163,7 +163,7 @@ class Department {
                   WHERE department_id = :department_id";
         
         $stmt = $this->db->prepare($query);
-        $stmt->bindParam(':department_id', $departmentId);
+        $stmt->bindValue(':department_id', $departmentId);
         $stmt->execute();
         return $stmt->fetch(\PDO::FETCH_ASSOC);
     }

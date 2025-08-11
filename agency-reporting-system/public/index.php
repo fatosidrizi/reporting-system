@@ -15,6 +15,7 @@ require_once '../src/controllers/ReportController.php';
 require_once '../src/controllers/UserController.php';
 require_once '../src/controllers/MinistryController.php';
 require_once '../src/controllers/DepartmentController.php';
+require_once '../src/controllers/RoleController.php';
 
 // Start session if not already started
 if (session_status() === PHP_SESSION_NONE) {
@@ -60,6 +61,7 @@ $reportController = new App\Controllers\ReportController();
 $userController = new App\Controllers\UserController();
 $ministryController = new App\Controllers\MinistryController();
 $departmentController = new App\Controllers\DepartmentController();
+$roleController = new App\Controllers\RoleController();
 
 // Handle routing
 $requestUri = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
@@ -150,6 +152,12 @@ switch (true) {
         $userController->editUser($matches[1]);
         break;
         
+    case preg_match('/^\/users\/(\d+)\/update$/', $requestUri, $matches):
+        // Update specific user - admin only (POST)
+        checkPermission('admin');
+        $userController->editUser($matches[1]);
+        break;
+        
     // Ministry/Institution management routes
     case $requestUri === '/ministries':
         // List ministries - admin only
@@ -227,6 +235,31 @@ switch (true) {
         // Assign director to department - admin only
         checkPermission('admin');
         $departmentController->assignDirector($matches[1]);
+        break;
+        
+    // Role management routes
+    case $requestUri === '/roles':
+        // List roles - admin only
+        checkPermission('admin');
+        $roleController->index();
+        break;
+        
+    case $requestUri === '/roles/create':
+        // Create new role - admin only
+        checkPermission('admin');
+        $roleController->create();
+        break;
+        
+    case preg_match('/^\/roles\/(\d+)\/edit$/', $requestUri, $matches):
+        // Edit specific role - admin only
+        checkPermission('admin');
+        $roleController->edit($matches[1]);
+        break;
+        
+    case preg_match('/^\/roles\/(\d+)\/delete$/', $requestUri, $matches):
+        // Delete role - admin only
+        checkPermission('admin');
+        $roleController->delete($matches[1]);
         break;
         
     default:

@@ -27,27 +27,27 @@ class Role {
 
     public function find($id) {
         $stmt = $this->db->prepare("SELECT * FROM roles WHERE id = :id");
-        $stmt->bindParam(':id', $id);
+        $stmt->bindValue(':id', $id);
         $stmt->execute();
         return $stmt->fetch(\PDO::FETCH_ASSOC);
     }
 
     public function create($name) {
         $stmt = $this->db->prepare("INSERT INTO roles (name) VALUES (:name)");
-        $stmt->bindParam(':name', $name);
+        $stmt->bindValue(':name', $name);
         return $stmt->execute();
     }
 
     public function update($id, $name) {
         $stmt = $this->db->prepare("UPDATE roles SET name = :name WHERE id = :id");
-        $stmt->bindParam(':name', $name);
-        $stmt->bindParam(':id', $id);
+        $stmt->bindValue(':name', $name);
+        $stmt->bindValue(':id', $id);
         return $stmt->execute();
     }
 
     public function delete($id) {
         $stmt = $this->db->prepare("DELETE FROM roles WHERE id = :id");
-        $stmt->bindParam(':id', $id);
+        $stmt->bindValue(':id', $id);
         return $stmt->execute();
     }
 }

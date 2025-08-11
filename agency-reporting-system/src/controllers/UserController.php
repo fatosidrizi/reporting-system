@@ -55,7 +55,12 @@ class UserController
             $data = [
                 'name' => $_POST['name'] ?? '',
                 'email' => $_POST['email'] ?? '',
-                'role_id' => $_POST['role_id'] ?? 1
+                'role_id' => $_POST['role_id'] ?? 1,
+                'ministry_id' => !empty($_POST['ministry_id']) ? $_POST['ministry_id'] : null,
+                'department_id' => !empty($_POST['department_id']) ? $_POST['department_id'] : null,
+                'employee_id' => $_POST['employee_id'] ?? '',
+                'phone' => $_POST['phone'] ?? '',
+                'is_active' => $_POST['is_active'] ?? 1
             ];
             
             // Check if password change is requested
