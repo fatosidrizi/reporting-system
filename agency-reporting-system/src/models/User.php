@@ -211,4 +211,18 @@ class User {
         $stmt->execute();
         return $stmt->fetchAll(\PDO::FETCH_ASSOC);
     }
+
+    public function getByRole($roleId) {
+        $query = "SELECT u.*, r.name as role_name, m.name as ministry_name, d.name as department_name 
+                  FROM users u 
+                  LEFT JOIN roles r ON u.role_id = r.id 
+                  LEFT JOIN ministries m ON u.ministry_id = m.id 
+                  LEFT JOIN departments d ON u.department_id = d.id 
+                  WHERE u.role_id = :role_id AND u.is_active = 1 
+                  ORDER BY m.name, d.name, u.name";
+        $stmt = $this->db->prepare($query);
+        $stmt->bindValue(':role_id', $roleId);
+        $stmt->execute();
+        return $stmt->fetchAll(\PDO::FETCH_ASSOC);
+    }
 }

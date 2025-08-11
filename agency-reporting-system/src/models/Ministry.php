@@ -25,7 +25,7 @@ class Ministry {
                   LEFT JOIN users u ON m.director_id = u.id 
                   WHERE m.id = :id";
         $stmt = $this->db->prepare($query);
-        $stmt->bindParam(':id', $id);
+        $stmt->bindValue(':id', $id);
         $stmt->execute();
         return $stmt->fetch(\PDO::FETCH_ASSOC);
     }
@@ -36,7 +36,7 @@ class Ministry {
                   LEFT JOIN users u ON m.director_id = u.id 
                   WHERE m.code = :code";
         $stmt = $this->db->prepare($query);
-        $stmt->bindParam(':code', $code);
+        $stmt->bindValue(':code', $code);
         $stmt->execute();
         return $stmt->fetch(\PDO::FETCH_ASSOC);
     }
@@ -45,9 +45,11 @@ class Ministry {
         $query = "INSERT INTO ministries (name, code, description) 
                   VALUES (:name, :code, :description)";
         $stmt = $this->db->prepare($query);
-        $stmt->bindParam(':name', $data['name']);
-        $stmt->bindParam(':code', $data['code']);
-        $stmt->bindParam(':description', $data['description'] ?? '');
+        
+        // Use bindValue instead of bindParam for direct values
+        $stmt->bindValue(':name', $data['name']);
+        $stmt->bindValue(':code', $data['code']);
+        $stmt->bindValue(':description', $data['description'] ?? '');
         return $stmt->execute();
     }
 
@@ -76,7 +78,7 @@ class Ministry {
     public function delete($id) {
         $query = "DELETE FROM ministries WHERE id = :id";
         $stmt = $this->db->prepare($query);
-        $stmt->bindParam(':id', $id);
+        $stmt->bindValue(':id', $id);
         return $stmt->execute();
     }
 
@@ -87,7 +89,7 @@ class Ministry {
                   WHERE d.ministry_id = :ministry_id 
                   ORDER BY d.name";
         $stmt = $this->db->prepare($query);
-        $stmt->bindParam(':ministry_id', $ministryId);
+        $stmt->bindValue(':ministry_id', $ministryId);
         $stmt->execute();
         return $stmt->fetchAll(\PDO::FETCH_ASSOC);
     }
@@ -100,7 +102,7 @@ class Ministry {
                   WHERE u.ministry_id = :ministry_id 
                   ORDER BY r.id, u.name";
         $stmt = $this->db->prepare($query);
-        $stmt->bindParam(':ministry_id', $ministryId);
+        $stmt->bindValue(':ministry_id', $ministryId);
         $stmt->execute();
         return $stmt->fetchAll(\PDO::FETCH_ASSOC);
     }
